@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOX — Redefine India</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --black: #080808;
+    --off-black: #111111;
+    --surface: #141414;
+    --border: rgba(201,168,76,0.18);
+    --text: #F0EAD6;
+    --text-muted: rgba(240,234,214,0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  #cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.25s ease, height 0.25s ease, background 0.25s ease;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  }
+  body:hover #cursor-ring { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    transition: padding 0.4s ease, background 0.4s ease;
+  }
+  nav.scrolled {
+    padding: 18px 60px;
+    background: rgba(8,8,8,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 11px 24px;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 80px;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      linear-gradient(135deg, #080808 0%, #1a1208 50%, #080808 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  }
+  .hero-car-silhouette {
+    position: absolute;
+    right: -40px;
+    bottom: 60px;
+    width: 65%;
+    height: 60%;
+    background: linear-gradient(135deg, transparent 30%, rgba(201,168,76,0.03) 100%);
+    clip-path: polygon(5% 90%, 15% 30%, 25% 15%, 45% 8%, 75% 12%, 95% 30%, 100% 55%, 100% 90%);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-left: 1px solid rgba(201,168,76,0.08);
+  }
+  .hero-line {
+    position: absolute;
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 0;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    animation: lineGrow 1.5s ease 0.5s forwards;
+  }
+  @keyframes lineGrow { to { height: 300px; } }
+
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4.5rem, 8vw, 8rem);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease 1s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 420px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease 1.3s forwards;
+  }
+  .hero-actions {
+    margin-top: 48px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease 1.5s forwards;
+  }
+  .btn-primary {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 16px 36px;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    padding: 15px 36px;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    right: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn { to { opacity:1; } }
+
+  /* METRICS TICKER */
+  .ticker {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    font-weight: 400;
+    margin: 0 40px;
+  }
+  .ticker-dot { color: rgba(8,8,8,0.4); }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* SECTION BASE */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* BRAND STORY */
+  #story {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  #story::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .story-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .story-text p strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+  .story-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin-top: 48px;
+  }
+  .stat-item {
+    background: var(--surface);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+    display: block;
+  }
+  .story-visual {
+    position: relative;
+  }
+  .story-card {
+    background: var(--off-black);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+  }
+  .story-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60%; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .story-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .story-card p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+  .india-map-decoration {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .india-map-decoration span {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .india-cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .city-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .city-tag:hover { background: var(--gold); color: var(--black); }
+
+  /* MODELS */
+  #models { background: var(--black); }
+  .models-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .models-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .tab-btn {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 10px 20px;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    color: var(--gold);
+    border-color: var(--border);
+    background: rgba(201,168,76,0.04);
+  }
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+  .model-card {
+    background: var(--surface);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: transform 0.4s ease;
+  }
+  .model-card:hover { transform: translateY(-6px); z-index: 2; }
+  .model-card:hover .model-overlay { opacity: 1; }
+  .model-card:hover .model-cta { opacity: 1; transform: translateY(0); }
+  .model-visual {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .model-visual-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.5s ease;
+  }
+  .model-card:hover .model-visual-bg { transform: scale(1.05); }
+
+  /* Car visual gradients - distinct per model */
+  .model-velox-s .model-visual-bg {
+    background: linear-gradient(135deg, #1a1208 0%, #2d1f05 40%, #1a0f00 100%);
+  }
+  .model-velox-r .model-visual-bg {
+    background: linear-gradient(135deg, #080d1a 0%, #0d1a2d 40%, #050811 100%);
+  }
+  .model-velox-x .model-visual-bg {
+    background: linear-gradient(135deg, #0d1208 0%, #1a2d12 40%, #080f05 100%);
+  }
+
+  .model-car-shape {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 60%;
+  }
+  .car-body {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  /* SVG-like car silhouette via CSS */
+  .car-main {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 55%;
+    background: linear-gradient(180deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.04) 100%);
+    clip-path: polygon(0% 100%, 0% 40%, 5% 20%, 20% 5%, 45% 0%, 75% 5%, 90% 20%, 100% 40%, 100% 100%);
+    border-top: 1px solid rgba(201,168,76,0.3);
+  }
+  .car-cabin {
+    position: absolute;
+    bottom: 50%;
+    left: 22%;
+    width: 50%;
+    height: 55%;
+    background: rgba(201,168,76,0.08);
+    clip-path: polygon(5% 100%, 15% 20%, 35% 0%, 70% 0%, 90% 20%, 100% 100%);
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .car-wheel-l, .car-wheel-r {
+    position: absolute;
+    bottom: -4px;
+    width: 20%;
+    height: 40%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 30%, transparent 70%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+  }
+  .car-wheel-l { left: 8%; }
+  .car-wheel-r { right: 8%; }
+  .car-glow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 20px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.2) 0%, transparent 70%);
+    filter: blur(8px);
+  }
+
+  .model-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(8,8,8,0.7) 100%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .model-info { padding: 28px; }
+  .model-tag {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .model-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+  .model-tagline {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .model-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+  .model-price-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-left: 6px;
+  }
+  .model-specs {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .spec {
+    flex: 1;
+    text-align: center;
+  }
+  .spec-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+  .spec-key {
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .model-cta {
+    display: block;
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 12px;
+    margin: 16px 28px 28px;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .model-cta:hover { background: rgba(201,168,76,0.08); }
+
+  /* IMMERSIVE EXPERIENCE SECTION */
+  #experience {
+    background: var(--off-black);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .experience-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+  .experience-left {
+    padding: 120px 60px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+  .experience-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .experience-features {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .feature-item {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: none;
+    transition: all 0.3s;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .feature-item:hover { padding-left: 12px; }
+  .feature-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    opacity: 0.4;
+    min-width: 32px;
+    padding-top: 2px;
+    transition: opacity 0.3s;
+  }
+  .feature-item:hover .feature-number { opacity: 1; }
+  .feature-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+    transition: color 0.3s;
+  }
+  .feature-item:hover .feature-name { color: var(--gold); }
+  .feature-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .experience-visual {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 60% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, var(--off-black) 0%, #0d0d0d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .experience-cockpit {
+    width: 80%;
+    max-width: 400px;
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .cockpit-ring {
+    position: absolute;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: cockpitPulse 3s ease-in-out infinite;
+  }
+  .cockpit-ring:nth-child(1) { width: 100%; height: 100%; animation-delay: 0s; }
+  .cockpit-ring:nth-child(2) { width: 75%; height: 75%; animation-delay: 0.5s; border-color: rgba(201,168,76,0.25); }
+  .cockpit-ring:nth-child(3) { width: 50%; height: 50%; animation-delay: 1s; border-color: rgba(201,168,76,0.4); }
+  @keyframes cockpitPulse {
+    0%,100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+  }
+  .cockpit-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .cockpit-speed {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+  .cockpit-unit {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .cockpit-data {
+    position: absolute;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cockpit-data-1 { top: 10%; left: 50%; transform: translateX(-50%); }
+  .cockpit-data-2 { top: 50%; right: -20%; transform: translateY(-50%); }
+  .cockpit-data-3 { bottom: 8%; left: 50%; transform: translateX(-50%); }
+  .cockpit-data-4 { top: 50%; left: -22%; transform: translateY(-50%); }
+
+  /* INDIA CAMPAIGN SECTION */
+  #india {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  #india::after {
+    content: 'भारत';
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.03);
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+  .india-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .campaign-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--border);
+  }
+  .campaign-card {
+    background: var(--surface);
+    padding: 32px;
+    cursor: none;
+    transition: all 0.3s;
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+  .campaign-card.active, .campaign-card:hover {
+    background: var(--off-black);
+    border-left-color: var(--gold);
+    padding-left: 40px;
+  }
+  .campaign-icon {
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+  }
+  .campaign-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  .campaign-card.active .campaign-card-title,
+  .campaign-card:hover .campaign-card-title { color: var(--gold); }
+  .campaign-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .campaign-metric {
+    margin-top: 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .india-strategy {
+    position: sticky;
+    top: 100px;
+  }
+  .strategy-board {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+  }
+  .strategy-board::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .strategy-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .strategy-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .strategy-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .strategy-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .strategy-item p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .strategy-item p strong { color: var(--text); font-weight: 400; }
+
+  /* DIGITAL MARKETING FUNNEL */
+  #funnel {
+    background: var(--surface);
+    position: relative;
+  }
+  .funnel-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .funnel-title { text-align: center; margin-bottom: 60px; }
+  .funnel-stages {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .funnel-stage {
+    background: var(--off-black);
+    border: 1px solid var(--border);
+    padding: 28px 36px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    cursor: none;
+    transition: all 0.35s ease;
+    clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%);
+  }
+  .funnel-stage:nth-child(2) { clip-path: polygon(2% 0, 98% 0, 95% 100%, 5% 100%); }
+  .funnel-stage:nth-child(3) { clip-path: polygon(4% 0, 96% 0, 93% 100%, 7% 100%); }
+  .funnel-stage:nth-child(4) { clip-path: polygon(6% 0, 94% 0, 91% 100%, 9% 100%); }
+  .funnel-stage:nth-child(5) { clip-path: polygon(8% 0, 92% 0, 89% 100%, 11% 100%); }
+  .funnel-stage:hover {
+    background: var(--black);
+    border-color: var(--gold);
+    transform: scaleX(1.01);
+  }
+  .funnel-stage:hover .stage-icon { color: var(--gold); transform: scale(1.15); }
+  .stage-icon {
+    font-size: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .stage-content {}
+  .stage-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+  .stage-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .stage-tactics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tactic-pill {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    background: rgba(201,168,76,0.04);
+  }
+  .stage-metric {
+    text-align: right;
+    min-width: 110px;
+  }
+  .stage-metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .stage-metric-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* INTERACTIVE CONFIGURATOR */
+  #configurator {
+    background: var(--black);
+    padding: 120px 60px;
+  }
+  .config-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 60px;
+    align-items: start;
+  }
+  .config-display {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .config-display::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 40%; height: 2px;
+    background: var(--gold);
+  }
+  .config-car-preview {
+    width: 100%;
+    max-width: 360px;
+    height: 180px;
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .preview-car-body {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 60%;
+    clip-path: polygon(0% 100%, 0% 40%, 5% 20%, 20% 5%, 45% 0%, 75% 5%, 90% 20%, 100% 40%, 100% 100%);
+    transition: all 0.5s ease;
+    border-top: 1px solid;
+  }
+  .preview-car-cabin {
+    position: absolute;
+    bottom: 55%;
+    left: 22%;
+    width: 50%;
+    height: 50%;
+    clip-path: polygon(5% 100%, 15% 20%, 35% 0%, 70% 0%, 90% 20%, 100% 100%);
+    transition: all 0.5s ease;
+    border-top: 1px solid;
+  }
+  .preview-wheel {
+    position: absolute;
+    bottom: -4px;
+    width: 18%;
+    height: 35%;
+    border-radius: 50%;
+    border: 2px solid;
+    transition: all 0.5s ease;
+  }
+  .preview-wheel-l { left: 10%; }
+  .preview-wheel-r { right: 10%; }
+  .preview-glow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 20px;
+    filter: blur(10px);
+    transition: all 0.5s ease;
+  }
+  .config-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .config-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+  .config-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .config-group-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .color-swatches {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .color-swatch {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: none;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .color-swatch.active, .color-swatch:hover {
+    border-color: var(--gold);
+    transform: scale(1.15);
+  }
+  .color-swatch::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .color-swatch:hover::after { opacity: 1; }
+
+  .option-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .option-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    transition: all 0.3s;
+  }
+  .option-btn.active, .option-btn:hover {
+    border-color: var(--gold);
+    color: var(--text);
+    background: rgba(201,168,76,0.04);
+  }
+  .option-btn.active .option-check { color: var(--gold); }
+  .option-check { color: transparent; transition: color 0.3s; font-size: 0.9rem; }
+  .config-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin-top: 8px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding: 6px 0;
+  }
+  .summary-row.total {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+  }
+  .summary-row.total .price { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.05em; }
+
+  /* TESTIMONIALS */
+  #testimonials {
+    background: var(--surface);
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials-track {
+    display: flex;
+    gap: 24px;
+    margin-top: 60px;
+    overflow: hidden;
+  }
+  .testimonial-card {
+    background: var(--off-black);
+    border: 1px solid var(--border);
+    padding: 36px;
+    min-width: 380px;
+    flex-shrink: 0;
+    position: relative;
+    cursor: none;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(201,168,76,0.4); }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 16px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+  .author-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .testimonials-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 40px;
+    justify-content: center;
+  }
+  .tnav-btn {
+    width: 44px; height: 44px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    cursor: none;
+    font-size: 1rem;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tnav-btn:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+
+  /* CTA SECTION */
+  #cta {
+    padding: 160px 60px;
+    background: var(--black);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+  }
+  .cta-ornament {
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  #cta .section-title {
+    max-width: 700px;
+    margin: 0 auto 24px;
+  }
+  #cta p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+  .cta-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+  }
+  .cta-input {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    border: none;
+    outline: none;
+    padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+  .cta-input::placeholder { color: var(--text-muted); }
+  .cta-submit {
+    background: var(--gold);
+    border: none;
+    padding: 16px 28px;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--black);
+    cursor: none;
+    transition: background 0.3s;
+    white-space: nowrap;
+  }
+  .cta-submit:hover { background: var(--gold-light); }
+  .cta-awards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 80px;
+  }
+  .award-item {
+    text-align: center;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+    cursor: none;
+  }
+  .award-item:hover { opacity: 1; }
+  .award-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .award-name {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--off-black);
+    border-top: 1px solid var(--border);
+    padding: 60px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+  .footer-col-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .footer-links a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .footer-bottom span {
+    color: var(--gold);
+  }
+
+  /* PORTFOLIO BADGE */
+  .portfolio-badge {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--gold);
+    padding: 10px 18px;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    z-index: 2000;
+    max-width: 280px;
+    transform: translateX(calc(100% + 40px));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .notification.show { transform: translateX(0); }
+  .notif-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .notif-msg {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 28px; }
+    nav.scrolled { padding: 14px 28px; }
+    .nav-links, .nav-cta { display: none; }
+    section { padding: 80px 28px; }
+    #hero { padding: 0 28px 60px; }
+    .story-grid, .config-grid, .india-grid, .experience-inner { grid-template-columns: 1fr; gap: 40px; }
+    .models-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-awards { flex-wrap: wrap; gap: 24px; }
+    .experience-right { min-height: 400px; }
+    .funnel-stage { grid-template-columns: 50px 1fr; }
+    .stage-metric { display: none; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Notification -->
+<div class="notification" id="notification">
+  <div class="notif-title">✦ Enquiry Received</div>
+  <div class="notif-msg">A VELOX concierge will contact you within 24 hours.</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">VELOX</a>
+  <ul class="nav-links">
+    <li><a href="#models">Models</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#india">India</a></li>
+    <li><a href="#configurator">Configure</a></li>
+    <li><a href="#testimonials">Owners</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showNotif('Private Preview', 'Exclusive preview invites sent to registered members.')">Book Experience</button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="position:relative;z-index:5;margin-top:0;">
+  <div class="ticker-inner">
+    <span>VELOX S — ₹2.4 Cr Onwards</span><span class="ticker-dot">◆</span>
+    <span>VELOX R — India's Fastest Luxury Sedan</span><span class="ticker-dot">◆</span>
+    <span>New Delhi · Mumbai · Bengaluru · Hyderabad · Chennai · Pune</span><span class="ticker-dot">◆</span>
+    <span>India 2025 Luxury Auto Award Winner</span><span class="ticker-dot">◆</span>
+    <span>EV & Hybrid Powertrain Now Available</span><span class="ticker-dot">◆</span>
+    <span>Zero Emission. Total Performance.</span><span class="ticker-dot">◆</span>
+    <span>VELOX S — ₹2.4 Cr Onwards</span><span class="ticker-dot">◆</span>
+    <span>VELOX R — India's Fastest Luxury Sedan</span><span class="ticker-dot">◆</span>
+    <span>New Delhi · Mumbai · Bengaluru · Hyderabad · Chennai · Pune</span><span class="ticker-dot">◆</span>
+    <span>India 2025 Luxury Auto Award Winner</span><span class="ticker-dot">◆</span>
+    <span>EV & Hybrid Powertrain Now Available</span><span class="ticker-dot">◆</span>
+    <span>Zero Emission. Total Performance.</span><span class="ticker-dot">◆</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-car-silhouette"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <p class="hero-tag">◆ India's Most Coveted Luxury Brand · Est. 2019</p>
+    <h1 class="hero-title">Born<br><em>Refined.</em><br>Driven.</h1>
+    <p class="hero-sub">Three models. Six cities. One singular pursuit — a luxury automobile experience built for the new India. Engineered in Germany, calibrated for Bharat.</p>
+    <div class="hero-actions">
+      <a href="#models" class="btn-primary">Explore Models</a>
+      <a href="#configurator" class="btn-ghost">Configure Yours</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="story">
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="section-label reveal">Brand Vision</div>
+      <h2 class="section-title reveal reveal-delay-1">Where <em>Precision</em><br>Meets Purpose</h2>
+      <p class="reveal reveal-delay-2">VELOX was founded with one question in mind: <strong>Why should Indian luxury buyers compromise?</strong> The roads of Delhi's Lutyens' Bungalow Zone, Mumbai's Marine Drive, and Bengaluru's Lavelle Road deserve something truly special.</p>
+      <p class="reveal reveal-delay-2">We didn't import a brand. We built one — with German engineering rigour, Indian cultural sensibility, and a marketing philosophy that speaks to the aspirational, globally-minded Indian consumer of 2025.</p>
+      <div class="story-stats reveal reveal-delay-3">
+        <div class="stat-item">
+          <span class="stat-number" data-target="2400">0</span>
+          <span class="stat-label">Units Sold FY25</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="94">0</span>
+          <span class="stat-label">% Owner NPS</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="6">0</span>
+          <span class="stat-label">City Dealerships</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="18">0</span>
+          <span class="stat-label">Awards Won</span>
+        </div>
+      </div>
+    </div>
+    <div class="story-visual reveal reveal-delay-2">
+      <div class="story-card">
+        <div class="story-card-title">The India Mandate</div>
+        <p>India's luxury auto market is projected to reach ₹90,000 Cr by 2030. VELOX is positioned not merely to participate, but to define the category. Every touchpoint — from test drive to delivery ceremony — is crafted to create lifelong brand advocates.</p>
+        <div class="india-map-decoration">
+          <span>Showrooms</span>
+        </div>
+        <div class="india-cities">
+          <span class="city-tag">New Delhi</span>
+          <span class="city-tag">Mumbai</span>
+          <span class="city-tag">Bengaluru</span>
+          <span class="city-tag">Hyderabad</span>
+          <span class="city-tag">Chennai</span>
+          <span class="city-tag">Pune</span>
+        </div>
+        <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border);">
+          <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">2025 Trend Response</div>
+          <p style="font-size:0.78rem;color:var(--text-muted);line-height:1.7;">Responding to India's surging EV adoption & green premiumisation, VELOX now offers full BEV and PHEV variants across all three model lines — zero compromise on range or luxury.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models">
+  <div class="models-header reveal">
+    <div>
+      <div class="section-label">The Fleet</div>
+      <h2 class="section-title">Three<br><em>Masterworks</em></h2>
+    </div>
+    <div class="models-tabs">
+      <button class="tab-btn active" onclick="filterModels('all', this)">All Models</button>
+      <button class="tab-btn" onclick="filterModels('ev', this)">Electric</button>
+      <button class="tab-btn" onclick="filterModels('sport', this)">Sport</button>
+    </div>
+  </div>
+  <div class="models-grid reveal">
+    <!-- VELOX S -->
+    <div class="model-card model-velox-s" data-category="sport">
+      <div class="model-visual">
+        <div class="model-visual-bg"></div>
+        <div class="model-car-shape">
+          <div class="car-body">
+            <div class="car-main" style="background:linear-gradient(180deg,rgba(201,168,76,0.18)0%,rgba(201,168,76,0.06)100%);"></div>
+            <div class="car-cabin" style="background:rgba(201,168,76,0.12);"></div>
+            <div class="car-wheel-l"></div>
+            <div class="car-wheel-r"></div>
+            <div class="car-glow"></div>
+          </div>
+        </div>
+        <div class="model-overlay"></div>
+      </div>
+      <div class="model-info">
+        <div class="model-tag">◆ Luxury Sedan</div>
+        <h3 class="model-name">VELOX S</h3>
+        <p class="model-tagline">The flagship. Where executive presence meets track-derived aerodynamics. India's boardrooms have never looked this good in a rearview mirror.</p>
+        <div>
+          <span class="model-price">₹2.4 Cr</span>
+          <span class="model-price-sub">ex-showroom</span>
+        </div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">4.1s</div><div class="spec-key">0–100</div></div>
+          <div class="spec"><div class="spec-val">330</div><div class="spec-key">BHP</div></div>
+          <div class="spec"><div class="spec-val">V6T</div><div class="spec-key">Engine</div></div>
+          <div class="spec"><div class="spec-val">AWD</div><div class="spec-key">Drive</div></div>
+        </div>
+      </div>
+      <a href="#configurator" class="model-cta">Configure This Model →</a>
+    </div>
+    <!-- VELOX R -->
+    <div class="model-card model-velox-r" data-category="ev">
+      <div class="model-visual">
+        <div class="model-visual-bg"></div>
+        <div class="model-car-shape">
+          <div class="car-body">
+            <div class="car-main" style="background:linear-gradient(180deg,rgba(100,150,255,0.18)0%,rgba(100,150,255,0.06)100%);border-top-color:rgba(100,150,255,0.4);"></div>
+            <div class="car-cabin" style="background:rgba(100,150,255,0.12);border-top-color:rgba(100,150,255,0.3);"></div>
+            <div class="car-wheel-l" style="border-color:rgba(100,150,255,0.4);background:radial-gradient(circle,rgba(100,150,255,0.15)30%,transparent 70%);"></div>
+            <div class="car-wheel-r" style="border-color:rgba(100,150,255,0.4);background:radial-gradient(circle,rgba(100,150,255,0.15)30%,transparent 70%);"></div>
+            <div class="car-glow" style="background:radial-gradient(ellipse,rgba(100,150,255,0.2)0%,transparent 70%);"></div>
+          </div>
+        </div>
+        <div class="model-overlay"></div>
+        <div style="position:absolute;top:16px;left:16px;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;background:rgba(100,150,255,0.2);border:1px solid rgba(100,150,255,0.4);color:#90b0ff;padding:4px 10px;">BEV</div>
+      </div>
+      <div class="model-info">
+        <div class="model-tag" style="color:#90b0ff;">◆ Full Electric</div>
+        <h3 class="model-name">VELOX R</h3>
+        <p class="model-tagline">Zero emission, infinite presence. The R is VELOX's answer to an electrified India — 560km real-world range, 5-minute fast top-up, and a cabin borrowed from the future.</p>
+        <div>
+          <span class="model-price" style="color:#90b0ff;">₹3.2 Cr</span>
+          <span class="model-price-sub">ex-showroom</span>
+        </div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">3.6s</div><div class="spec-key">0–100</div></div>
+          <div class="spec"><div class="spec-val">560km</div><div class="spec-key">Range</div></div>
+          <div class="spec"><div class="spec-val">BEV</div><div class="spec-key">Power</div></div>
+          <div class="spec"><div class="spec-val">AWD</div><div class="spec-key">Drive</div></div>
+        </div>
+      </div>
+      <a href="#configurator" class="model-cta" style="color:#90b0ff;border-color:rgba(100,150,255,0.3);">Configure This Model →</a>
+    </div>
+    <!-- VELOX X -->
+    <div class="model-card model-velox-x" data-category="sport">
+      <div class="model-visual">
+        <div class="model-visual-bg"></div>
+        <div class="model-car-shape">
+          <div class="car-body">
+            <div class="car-main" style="background:linear-gradient(180deg,rgba(100,220,150,0.15)0%,rgba(100,220,150,0.05)100%);border-top-color:rgba(100,220,150,0.35);"></div>
+            <div class="car-cabin" style="background:rgba(100,220,150,0.1);border-top-color:rgba(100,220,150,0.25);"></div>
+            <div class="car-wheel-l" style="border-color:rgba(100,220,150,0.35);background:radial-gradient(circle,rgba(100,220,150,0.12)30%,transparent 70%);"></div>
+            <div class="car-wheel-r" style="border-color:rgba(100,220,150,0.35);background:radial-gradient(circle,rgba(100,220,150,0.12)30%,transparent 70%);"></div>
+            <div class="car-glow" style="background:radial-gradient(ellipse,rgba(100,220,150,0.18)0%,transparent 70%);"></div>
+          </div>
+        </div>
+        <div class="model-overlay"></div>
+        <div style="position:absolute;top:16px;left:16px;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;background:rgba(100,220,150,0.15);border:1px solid rgba(100,220,150,0.35);color:#70dc96;padding:4px 10px;">PHEV</div>
+      </div>
+      <div class="model-info">
+        <div class="model-tag" style="color:#70dc96;">◆ Performance Hybrid SUV</div>
+        <h3 class="model-name">VELOX X</h3>
+        <p class="model-tagline">The only luxury SUV that commands Himachali mountain roads and Juhu beach sunsets with equal authority. Plug-in hybrid for the conscious achiever.</p>
+        <div>
+          <span class="model-price" style="color:#70dc96;">₹2.9 Cr</span>
+          <span class="model-price-sub">ex-showroom</span>
+        </div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">4.5s</div><div class="spec-key">0–100</div></div>
+          <div class="spec"><div class="spec-val">420</div><div class="spec-key">BHP</div></div>
+          <div class="spec"><div class="spec-val">PHEV</div><div class="spec-key">Power</div></div>
+          <div class="spec"><div class="spec-val">4WD</div><div class="spec-key">Drive</div></div>
+        </div>
+      </div>
+      <a href="#configurator" class="model-cta" style="color:#70dc96;border-color:rgba(100,220,150,0.25);">Configure This Model →</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMMERSIVE EXPERIENCE -->
+<section id="experience" style="padding:0;">
+  <div class="experience-inner">
+    <div class="experience-left reveal">
+      <div class="section-label">The VELOX Ritual</div>
+      <h2 class="section-title">More Than a<br><em>Purchase</em></h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;margin-top:16px;max-width:420px;">Every VELOX delivery is a ceremony. Every service is a concierge moment. We've reimagined what it means to own a luxury automobile in India.</p>
+      <div class="experience-features">
+        <div class="feature-item">
+          <span class="feature-number">01</span>
+          <div>
+            <div class="feature-name">White-Glove Test Drive</div>
+            <div class="feature-desc">We bring the car to your home or office. Private road, private experience. No dealership floors, no pressure.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-number">02</span>
+          <div>
+            <div class="feature-name">VELOX Studio — 3D Configurator</div>
+            <div class="feature-desc">Real-time AR configuration. See your VELOX in your actual driveway before you order. Powered by AR + AI.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-number">03</span>
+          <div>
+            <div class="feature-name">Ceremony Delivery</div>
+            <div class="feature-desc">Every delivery is a curated event — branded packaging, a dedicated host, and a personalised welcome film for India's new owners.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-number">04</span>
+          <div>
+            <div class="feature-name">VELOX Circle — Owner Community</div>
+            <div class="feature-desc">Exclusive owner events: private track days at BIC, culinary experiences, weekend drives through heritage India.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-number">05</span>
+          <div>
+            <div class="feature-name">Connected Intelligence</div>
+            <div class="feature-desc">VELOX AI — predictive maintenance, OTA updates, and a digital concierge that knows your preferences across every journey.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="experience-right">
+      <div class="experience-visual">
+        <div class="experience-cockpit">
+          <div class="cockpit-ring"></div>
+          <div class="cockpit-ring"></div>
+          <div class="cockpit-ring"></div>
+          <div class="cockpit-center">
+            <div class="cockpit-speed" id="speedDisplay">0</div>
+            <div class="cockpit-unit">KM/H</div>
+          </div>
+          <div class="cockpit-data cockpit-data-1">VELOX AI ACTIVE</div>
+          <div class="cockpit-data cockpit-data-2" id="rpm">4200 RPM</div>
+          <div class="cockpit-data cockpit-data-3">RANGE: 460KM</div>
+          <div class="cockpit-data cockpit-data-4" id="mode">SPORT +</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDIA CAMPAIGN -->
+<section id="india">
+  <div class="india-grid">
+    <div>
+      <div class="section-label reveal">Marketing Playbook</div>
+      <h2 class="section-title reveal reveal-delay-1">India-First<br><em>Strategy</em></h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;margin:16px 0 40px;max-width:480px;" class="reveal reveal-delay-2">Our 360° campaign targets India's 3.5 lakh HNI households with hyper-personalised, culturally resonant luxury marketing — blending digital precision with experiential excellence.</p>
+      <div class="campaign-cards reveal">
+        <div class="campaign-card active" onclick="activateCampaign(this)">
+          <div class="campaign-icon">📱</div>
+          <div class="campaign-card-title">Hyper-Targeted Social</div>
+          <p>LinkedIn + Instagram campaigns targeting C-suite executives, startup founders, and ultra-HNIs. Custom creative for each city's aspirational identity — Delhi power, Mumbai glamour, Bengaluru ambition.</p>
+          <div class="campaign-metric">4.2M Impressions · 3.8% CTR</div>
+        </div>
+        <div class="campaign-card" onclick="activateCampaign(this)">
+          <div class="campaign-icon">🎯</div>
+          <div class="campaign-card-title">Creator-Led Influence</div>
+          <p>Exclusive partnerships with India's top automotive creators (not influencers — creators). 15 long-form content series documenting real owner stories and VELOX road journeys.</p>
+          <div class="campaign-metric">28M Views · ₹420 Avg CPM</div>
+        </div>
+        <div class="campaign-card" onclick="activateCampaign(this)">
+          <div class="campaign-icon">🎬</div>
+          <div class="campaign-card-title">Cinematic Brand Films</div>
+          <p>Two 3-minute brand films shot in Rajasthan and Kerala. Featuring real VELOX owners. Distributed across OTT, cinema halls (PVR LUXE), and YouTube Masthead.</p>
+          <div class="campaign-metric">12M Views · 92% View Rate</div>
+        </div>
+        <div class="campaign-card" onclick="activateCampaign(this)">
+          <div class="campaign-icon">🏛️</div>
+          <div class="campaign-card-title">Experience Architecture</div>
+          <p>Pop-up VELOX Studios at DLF Emporio, Palladium Mumbai, and UB City Bengaluru. AR try-on, immersive film booths, and same-day test drive booking.</p>
+          <div class="campaign-metric">8,400 Leads · ₹2.1Cr Pipeline</div>
+        </div>
+        <div class="campaign-card" onclick="activateCampaign(this)">
+          <div class="campaign-icon">🤖</div>
+          <div class="campaign-card-title">AI-Personalised CRM</div>
+          <p>Proprietary AI nurture engine delivers personalised WhatsApp and email journeys — from first touch to post-delivery anniversary. 94% open rate on handwritten-style AI messages.</p>
+          <div class="campaign-metric">94% Open Rate · 31% Conv.</div>
+        </div>
+      </div>
+    </div>
+    <div class="india-strategy reveal reveal-delay-2">
+      <div class="strategy-board">
+        <div class="strategy-title">2025 Marketing Intelligence</div>
+        <div class="strategy-items">
+          <div class="strategy-item">
+            <div class="strategy-dot"></div>
+            <p><strong>Green Premiumisation:</strong> India's luxury EV buyer is a new archetype — tech-forward, status-conscious, sustainability-aware. VELOX R targets this segment explicitly.</p>
+          </div>
+          <div class="strategy-item">
+            <div class="strategy-dot"></div>
+            <p><strong>Bharat Luxury Surge:</strong> Tier-2 cities — Chandigarh, Ahmedabad, Kochi — are VELOX's next frontier. Compact experience studios open Q3 2025.</p>
+          </div>
+          <div class="strategy-item">
+            <div class="strategy-dot"></div>
+            <p><strong>IPL & Sports Activation:</strong> VELOX is official vehicle partner of MI and RCB — placed at every match, every media backdrop, and VIP enclosure.</p>
+          </div>
+          <div class="strategy-item">
+            <div class="strategy-dot"></div>
+            <p><strong>Wedding Season Dominance:</strong> ₹40 Cr wedding season campaign — VELOX as the aspirational wedding gift. Custom long-wheelbase bridal edition launching November 2025.</p>
+          </div>
+          <div class="strategy-item">
+            <div class="strategy-dot"></div>
+            <p><strong>AI-Generated Personalisation:</strong> Every prospect receives a personalised AI-rendered image of their name on a VELOX — delivered via WhatsApp. 3x higher booking rate.</p>
+          </div>
+          <div class="strategy-item">
+            <div class="strategy-dot"></div>
+            <p><strong>Bollywood x VELOX:</strong> Product placement in 4 tent-pole 2025 releases. First brand integration with a major streaming OTT series — negotiated.</p>
+          </div>
+        </div>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;">
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);">₹180Cr</div>
+            <div style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-top:4px;">Marketing Budget FY25</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);">14.2x</div>
+            <div style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-top:4px;">Avg. ROAS</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);">₹960</div>
+            <div style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-top:4px;">Avg. CPL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETING FUNNEL -->
+<section id="funnel">
+  <div class="funnel-container">
+    <div class="funnel-title reveal">
+      <div class="section-label" style="justify-content:center;">Performance Framework</div>
+      <h2 class="section-title"><em>VELOX</em> Marketing Funnel</h2>
+      <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;max-width:500px;margin:0 auto;margin-top:16px;">Our full-funnel digital strategy converts awareness into advocacy. Each stage is precisely engineered and measurable.</p>
+    </div>
+    <div class="funnel-stages reveal">
+      <div class="funnel-stage">
+        <div class="stage-icon">👁️</div>
+        <div class="stage-content">
+          <div class="stage-name">Awareness</div>
+          <div class="stage-desc">Premium OTT pre-rolls, YouTube Masthead, IPL sponsorship activations, print in Vogue India, Architectural Digest, Forbes India</div>
+          <div class="stage-tactics">
+            <span class="tactic-pill">OTT</span>
+            <span class="tactic-pill">YouTube</span>
+            <span class="tactic-pill">Print Luxury</span>
+            <span class="tactic-pill">IPL Sponsor</span>
+            <span class="tactic-pill">Bollywood Placement</span>
+          </div>
+        </div>
+        <div class="stage-metric">
+          <div class="stage-metric-val">28M</div>
+          <div class="stage-metric-label">Monthly Reach</div>
+        </div>
+      </div>
+      <div class="funnel-stage">
+        <div class="stage-icon">💡</div>
+        <div class="stage-content">
+          <div class="stage-name">Consideration</div>
+          <div class="stage-desc">Creator-led long-form reviews, deep-dive Instagram Reels, LinkedIn thought leadership on luxury EV transition in India</div>
+          <div class="stage-tactics">
+            <span class="tactic-pill">Creator Collab</span>
+            <span class="tactic-pill">Instagram Reels</span>
+            <span class="tactic-pill">LinkedIn</span>
+            <span class="tactic-pill">SEO Content</span>
+          </div>
+        </div>
+        <div class="stage-metric">
+          <div class="stage-metric-val">4.2M</div>
+          <div class="stage-metric-label">Engaged Users</div>
+        </div>
+      </div>
+      <div class="funnel-stage">
+        <div class="stage-icon">🎯</div>
+        <div class="stage-content">
+          <div class="stage-name">Intent</div>
+          <div class="stage-desc">Geo-targeted Meta retargeting, Google Performance Max, AI-personalised WhatsApp journeys triggered by website behaviour signals</div>
+          <div class="stage-tactics">
+            <span class="tactic-pill">Retargeting</span>
+            <span class="tactic-pill">Perf Max</span>
+            <span class="tactic-pill">WhatsApp AI</span>
+            <span class="tactic-pill">Email Nurture</span>
+          </div>
+        </div>
+        <div class="stage-metric">
+          <div class="stage-metric-val">42K</div>
+          <div class="stage-metric-label">High-Intent Leads</div>
+        </div>
+      </div>
+      <div class="funnel-stage">
+        <div class="stage-icon">🚗</div>
+        <div class="stage-content">
+          <div class="stage-name">Experience</div>
+          <div class="stage-desc">At-home test drive booking, VR showroom tour, pop-up studio visit. Concierge-assigned relationship managers. Zero friction purchase path.</div>
+          <div class="stage-tactics">
+            <span class="tactic-pill">Test Drive AI</span>
+            <span class="tactic-pill">VR Showroom</span>
+            <span class="tactic-pill">Pop-up Studio</span>
+            <span class="tactic-pill">RM Assigned</span>
+          </div>
+        </div>
+        <div class="stage-metric">
+          <div class="stage-metric-val">8,400</div>
+          <div class="stage-metric-label">Test Drives</div>
+        </div>
+      </div>
+      <div class="funnel-stage">
+        <div class="stage-icon">⭐</div>
+        <div class="stage-content">
+          <div class="stage-name">Advocacy</div>
+          <div class="stage-desc">VELOX Circle community, owner film series, referral programme (₹2L reward), anniversary gifting, brand ambassador invitation for top advocates</div>
+          <div class="stage-tactics">
+            <span class="tactic-pill">Referral</span>
+            <span class="tactic-pill">Owner Circle</span>
+            <span class="tactic-pill">UGC Campaigns</span>
+            <span class="tactic-pill">Anniversary</span>
+          </div>
+        </div>
+        <div class="stage-metric">
+          <div class="stage-metric-val">2,400</div>
+          <div class="stage-metric-label">Units Sold</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section id="configurator">
+  <div class="section-label reveal">Interactive Demo</div>
+  <h2 class="section-title reveal reveal-delay-1">Build Your<br><em>VELOX</em></h2>
+  <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.8;margin:16px 0 48px;max-width:480px;" class="reveal reveal-delay-2">Experience VELOX's AR configurator — see every choice reflected in real time. This is the future of luxury retail in India.</p>
+  <div class="config-grid reveal">
+    <div class="config-display">
+      <div class="config-car-preview">
+        <div class="preview-car-body" id="previewBody" style="background:linear-gradient(180deg,rgba(201,168,76,0.2)0%,rgba(201,168,76,0.07)100%);border-top-color:rgba(201,168,76,0.5);border-left-color:rgba(201,168,76,0.2);"></div>
+        <div class="preview-car-cabin" id="previewCabin" style="background:rgba(201,168,76,0.15);border-top-color:rgba(201,168,76,0.3);border-left-color:transparent;"></div>
+        <div class="preview-wheel preview-wheel-l" id="wheelL" style="border-color:rgba(201,168,76,0.5);"></div>
+        <div class="preview-wheel preview-wheel-r" id="wheelR" style="border-color:rgba(201,168,76,0.5);"></div>
+        <div class="preview-glow" id="previewGlow" style="background:radial-gradient(ellipse,rgba(201,168,76,0.25)0%,transparent 70%);"></div>
+      </div>
+      <div class="config-name" id="configName">VELOX S — Midnight Onyx</div>
+      <div class="config-price" id="configPrice">₹2,40,00,000</div>
+    </div>
+    <div class="config-panel">
+      <div>
+        <div class="config-group-title">Select Model</div>
+        <div class="option-buttons" id="modelOptions">
+          <button class="option-btn active" onclick="selectOption('model', 'VELOX S', 24000000, this)" data-price="24000000">
+            <span>VELOX S — Luxury Sedan</span><span class="option-check">✓</span>
+          </button>
+          <button class="option-btn" onclick="selectOption('model', 'VELOX R', 32000000, this)" data-price="32000000">
+            <span>VELOX R — Full Electric</span><span class="option-check">✓</span>
+          </button>
+          <button class="option-btn" onclick="selectOption('model', 'VELOX X', 29000000, this)" data-price="29000000">
+            <span>VELOX X — Hybrid SUV</span><span class="option-check">✓</span>
+          </button>
+        </div>
+      </div>
+      <div>
+        <div class="config-group-title" style="margin-bottom:24px;">Exterior Colour</div>
+        <div class="color-swatches">
+          <div class="color-swatch active" style="background:#1a1a1a;border-color:rgba(201,168,76,0.8);" data-name="Midnight Onyx" data-color="gold" onclick="selectColor(this, 'gold', 'Midnight Onyx', 350000)"></div>
+          <div class="color-swatch" style="background:#8B1A1A;" data-name="Crimson Dusk" data-color="red" onclick="selectColor(this, 'red', 'Crimson Dusk', 350000)"></div>
+          <div class="color-swatch" style="background:#0a0a2e;" data-name="Royal Indigo" data-color="blue" onclick="selectColor(this, 'blue', 'Royal Indigo', 350000)"></div>
+          <div class="color-swatch" style="background:#1a1a1a;background:linear-gradient(135deg,#888,#ddd,#888);" data-name="Glacier Silver" data-color="silver" onclick="selectColor(this, 'silver', 'Glacier Silver', 0)"></div>
+          <div class="color-swatch" style="background:#1a0d00;" data-name="Sahara Bronze" data-color="bronze" onclick="selectColor(this, 'bronze', 'Sahara Bronze', 420000)"></div>
+          <div class="color-swatch" style="background:linear-gradient(135deg,#fff,#e8e8e8);" data-name="Alpine White" data-color="white" onclick="selectColor(this, 'white', 'Alpine White', 0)"></div>
+        </div>
+      </div>
+      <div>
+        <div class="config-group-title">Packages</div>
+        <div class="option-buttons">
+          <button class="option-btn" onclick="togglePackage(this, 850000)">
+            <span>Sport Aero Package</span><span class="option-check">✓</span>
+          </button>
+          <button class="option-btn" onclick="togglePackage(this, 1200000)">
+            <span>Bespoke Interior — Maharaja Edition</span><span class="option-check">✓</span>
+          </button>
+          <button class="option-btn" onclick="togglePackage(this, 450000)">
+            <span>VELOX Protect — 5yr Comprehensive</span><span class="option-check">✓</span>
+          </button>
+          <button class="option-btn" onclick="togglePackage(this, 280000)">
+            <span>Track Performance Tuning</span><span class="option-check">✓</span>
+          </button>
+        </div>
+      </div>
+      <div class="config-summary">
+        <div class="summary-row"><span>Base Price</span><span id="basePrice">₹2,40,00,000</span></div>
+        <div class="summary-row"><span>Colour Premium</span><span id="colorPremium">₹3,50,000</span></div>
+        <div class="summary-row"><span>Packages</span><span id="packageTotal">—</span></div>
+        <div class="summary-row total"><span>Total Ex-Showroom</span><span class="price" id="totalPrice">₹2,43,50,000</span></div>
+      </div>
+      <button class="btn-primary" style="width:100%;text-align:center;" onclick="showNotif('Configuration Saved', 'Your VELOX build has been saved. A concierge will reach out within 2 hours.')">Request This Build</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Owner Stories</div>
+  <h2 class="section-title reveal reveal-delay-1">India's Most<br><em>Discerning</em> Choose VELOX</h2>
+  <div class="testimonials-track" id="testimonialsTrack">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">The VELOX R changed what I thought a car could be. The instant torque on the Delhi-Agra expressway, the interior silence — it's like the car was designed for exactly how I live.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">AK</div>
+        <div><div class="author-name">Arjun Kapoor</div><div class="author-title">Founder, SkyBridge Ventures · New Delhi</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">I've owned three German luxury cars. VELOX S is something else entirely — they actually understand Indian roads, Indian weather, and what an Indian executive needs at 6am.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">PR</div>
+        <div><div class="author-name">Priya Rajan</div><div class="author-title">Managing Director, Cascade Investments · Mumbai</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">The VELOX Circle events are worth the price alone. Last month was a private track day at BIC, this month a heritage drive through Rajasthan. This brand gets what luxury actually means.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">VM</div>
+        <div><div class="author-name">Vikram Mehta</div><div class="author-title">CEO, Meridian Group · Bengaluru</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">My VELOX X handles our Coorg estate roads on weekends and Juhu traffic on Monday mornings with equal grace. The hybrid range means I've visited the petrol pump twice in four months.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div><div class="author-name">Sneha Krishnan</div><div class="author-title">Partner, Lighthouse Advisory · Chennai</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">The delivery ceremony was extraordinary. They created a personalised film of our family — our city, our milestones. It wasn't a car delivery; it was an event we'll talk about for years.</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">RA</div>
+        <div><div class="author-name">Rohit Agarwal</div><div class="author-title">Chairman, Agarwal Industries · Hyderabad</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonials-nav">
+    <button class="tnav-btn" onclick="scrollTestimonials(-1)">←</button>
+    <button class="tnav-btn" onclick="scrollTestimonials(1)">→</button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-ornament reveal">◆ Begin Your Journey ◆</div>
+  <h2 class="section-title reveal reveal-delay-1">India's Next Chapter<br>Deserves a <em>VELOX</em></h2>
+  <p class="reveal reveal-delay-2">Register your interest. A dedicated VELOX concierge will personally guide your ownership journey — from first conversation to ceremony delivery.</p>
+  <div class="cta-form reveal reveal-delay-3">
+    <input type="text" class="cta-input" placeholder="Your name · city · preferred model" id="ctaInput">
+    <button class="cta-submit" onclick="handleCTASubmit()">Register Interest</button>
+  </div>
+  <div class="cta-awards reveal" style="transition-delay:0.5s;">
+    <div class="award-item">
+      <div class="award-icon">🏆</div>
+      <div class="award-name">India Auto Award<br>Luxury Car 2025</div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">⚡</div>
+      <div class="award-name">Best EV Luxury<br>JD Power India</div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">🌿</div>
+      <div class="award-name">Green Performance<br>Award 2025</div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">✨</div>
+      <div class="award-name">Luxury Brand of<br>the Year — Vogue India</div>
+    </div>
+    <div class="award-item">
+      <div class="award-icon">🎯</div>
+      <div class="award-name">Best Marketing<br>Campaign — FICCI</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">VELOX</div>
+      <div class="footer-tagline">"Born Refined. Driven."<br>India's most coveted luxury automobile.</div>
+      <div class="footer-social">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">yt</a>
+        <a href="#" class="social-btn">tw</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Models</div>
+      <ul class="footer-links">
+        <li><a href="#">VELOX S — Sedan</a></li>
+        <li><a href="#">VELOX R — Electric</a></li>
+        <li><a href="#">VELOX X — SUV</a></li>
+        <li><a href="#">Bespoke Programme</a></li>
+        <li><a href="#">Upcoming: VELOX GT</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Experience</div>
+      <ul class="footer-links">
+        <li><a href="#">Book Test Drive</a></li>
+        <li><a href="#">VELOX Studios</a></li>
+        <li><a href="#">Owner Circle</a></li>
+        <li><a href="#">Delivery Ceremony</a></li>
+        <li><a href="#">VELOX Certified</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">India Showrooms</div>
+      <ul class="footer-links">
+        <li><a href="#">New Delhi — DLF Emporio</a></li>
+        <li><a href="#">Mumbai — Palladium</a></li>
+        <li><a href="#">Bengaluru — UB City</a></li>
+        <li><a href="#">Hyderabad — Banjara Hills</a></li>
+        <li><a href="#">Chennai — Nungambakkam</a></li>
+        <li><a href="#">Pune — Koregaon Park</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>VELOX India Pvt. Ltd.</span> · All rights reserved · CIN: U34100DL2019PTC123456</p>
+    <p>Conceptual Marketing Portfolio Project · <span>Designed for Demonstration</span></p>
+  </div>
+</footer>
+
+<!-- Portfolio Badge -->
+<div class="portfolio-badge">◆ Portfolio Demo Project</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx+'px';
+  ring.style.top = ry+'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a,button,.model-card,.campaign-card,.feature-item,.city-tag,.color-swatch,.option-btn,.tab-btn,.testimonial-card,.award-item,.social-btn,.tnav-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width='20px'; cursor.style.height='20px'; ring.style.width='60px'; ring.style.height='60px'; ring.style.borderColor='rgba(201,168,76,0.8)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width='12px'; cursor.style.height='12px'; ring.style.width='40px'; ring.style.height='40px'; ring.style.borderColor='rgba(201,168,76,0.5)'; });
+});
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => obs.observe(el));
+
+// Counter animation
+function animateCounter(el, target, suffix='') {
+  let current = 0;
+  const duration = 1800;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.round(current).toLocaleString('en-IN') + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+const statObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const nums = e.target.querySelectorAll('[data-target]');
+      nums.forEach(n => animateCounter(n, parseInt(n.dataset.target)));
+      statObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.story-stats').forEach(el => statObs.observe(el));
+
+// Speed gauge animation
+let speedTarget = 0, speedCurrent = 0;
+const speeds = [0, 60, 120, 180, 240, 180, 120, 60, 0];
+let si = 0;
+function animateSpeed() {
+  speedTarget = speeds[si];
+  const diff = speedTarget - speedCurrent;
+  speedCurrent += diff * 0.05;
+  document.getElementById('speedDisplay').textContent = Math.round(speedCurrent);
+  if (Math.abs(diff) < 1) { si = (si + 1) % speeds.length; }
+  requestAnimationFrame(animateSpeed);
+}
+const cockpitObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animateSpeed(); cockpitObs.disconnect(); }
+}, { threshold: 0.3 });
+const cockpitEl = document.querySelector('.experience-cockpit');
+if(cockpitEl) cockpitObs.observe(cockpitEl);
+
+// Model filter tabs
+function filterModels(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.model-card').forEach(card => {
+    if (cat === 'all' || card.dataset.category === cat) {
+      card.style.opacity = '1';
+      card.style.transform = '';
+    } else {
+      card.style.opacity = '0.25';
+      card.style.transform = 'scale(0.97)';
+    }
+    card.style.transition = 'all 0.4s ease';
+  });
+}
+
+// Campaign cards
+function activateCampaign(card) {
+  document.querySelectorAll('.campaign-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+}
+
+// Configurator state
+let configState = { model: 'VELOX S', basePrice: 24000000, colorName: 'Midnight Onyx', colorPremium: 350000, packages: 0 };
+
+function formatINR(n) {
+  return '₹' + n.toLocaleString('en-IN');
+}
+
+function updateConfig() {
+  const total = configState.basePrice + configState.colorPremium + configState.packages;
+  document.getElementById('configName').textContent = configState.model + ' — ' + configState.colorName;
+  document.getElementById('configPrice').textContent = formatINR(total);
+  document.getElementById('basePrice').textContent = formatINR(configState.basePrice);
+  document.getElementById('colorPremium').textContent = configState.colorPremium > 0 ? formatINR(configState.colorPremium) : '—';
+  document.getElementById('packageTotal').textContent = configState.packages > 0 ? formatINR(configState.packages) : '—';
+  document.getElementById('totalPrice').textContent = formatINR(total);
+}
+
+function selectOption(type, val, price, btn) {
+  btn.closest('.option-buttons').querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  configState.model = val;
+  configState.basePrice = price;
+  updateConfig();
+}
+
+const colorMap = {
+  gold: { body: 'rgba(201,168,76,0.2)', glow: 'rgba(201,168,76,0.25)', wheel: 'rgba(201,168,76,0.5)' },
+  red: { body: 'rgba(180,30,30,0.25)', glow: 'rgba(180,30,30,0.25)', wheel: 'rgba(180,30,30,0.5)' },
+  blue: { body: 'rgba(60,100,220,0.25)', glow: 'rgba(60,100,220,0.25)', wheel: 'rgba(60,100,220,0.5)' },
+  silver: { body: 'rgba(200,200,200,0.2)', glow: 'rgba(200,200,200,0.2)', wheel: 'rgba(200,200,200,0.5)' },
+  bronze: { body: 'rgba(180,110,30,0.2)', glow: 'rgba(180,110,30,0.25)', wheel: 'rgba(180,110,30,0.5)' },
+  white: { body: 'rgba(240,240,240,0.15)', glow: 'rgba(240,240,240,0.2)', wheel: 'rgba(240,240,240,0.6)' },
+};
+
+function selectColor(el, color, name, premium) {
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  const c = colorMap[color];
+  document.getElementById('previewBody').style.background = `linear-gradient(180deg,${c.body} 0%,${c.body.replace('0.2','0.07').replace('0.25','0.07').replace('0.15','0.05')} 100%)`;
+  document.getElementById('previewBody').style.borderTopColor = c.wheel;
+  document.getElementById('previewCabin').style.background = c.body.replace('0.2','0.15').replace('0.25','0.15');
+  document.getElementById('wheelL').style.borderColor = c.wheel;
+  document.getElementById('wheelR').style.borderColor = c.wheel;
+  document.getElementById('previewGlow').style.background = `radial-gradient(ellipse,${c.glow} 0%,transparent 70%)`;
+  configState.colorName = name;
+  configState.colorPremium = premium;
+  updateConfig();
+}
+
+let packageTotal = 0;
+function togglePackage(btn, price) {
+  if (btn.classList.contains('active')) {
+    btn.classList.remove('active');
+    configState.packages -= price;
+  } else {
+    btn.classList.add('active');
+    configState.packages += price;
+  }
+  updateConfig();
+}
+
+// Testimonials scroll
+function scrollTestimonials(dir) {
+  const track = document.getElementById('testimonialsTrack');
+  track.scrollBy({ left: dir * 420, behavior: 'smooth' });
+}
+
+// Notification
+function showNotif(title, msg) {
+  const n = document.getElementById('notification');
+  n.querySelector('.notif-title').textContent = '✦ ' + title;
+  n.querySelector('.notif-msg').textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 4000);
+}
+
+function handleCTASubmit() {
+  const input = document.getElementById('ctaInput');
+  if (input.value.trim()) {
+    showNotif('Interest Registered', 'Welcome to VELOX. A concierge will reach out within 24 hours.');
+    input.value = '';
+  } else {
+    showNotif('Please Enter Details', 'Enter your name, city, and preferred model to continue.');
+  }
+}
+</script>
+</body>
+</html>
